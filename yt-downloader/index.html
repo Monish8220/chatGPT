@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YT AV Downloader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                    url('https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg') no-repeat center center fixed;
+        background-size: 400px 150px;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    h1 { margin-bottom: 50px; }
+
+    .box {
+        background: rgba(30, 30, 30, 0.9);
+        padding: 30px;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.7);
+    }
+
+    input, select, button {
+        margin: 10px 0;
+        padding: 12px;
+        width: 100%;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+    }
+
+    input, select { background: #222; color: #fff; }
+    button { background: #ff0000; color: #fff; cursor: pointer; transition: background 0.3s; }
+    button:hover { background: #cc0000; }
+
+</style>
+</head>
+<body>
+
+<h1>YT AV Downloader</h1>
+
+<div class="box">
+<form id="downloadForm">
+    <input type="url" name="url" id="url" placeholder="Paste YouTube video's URL" required>
+
+    <h3>Format</h3>
+    <select name="format" id="format">
+        <option value="">Select Format</option>
+        <option value="video">Video</option>
+        <option value="audio">Audio</option>
+    </select>
+
+    <h3>Quality</h3>
+    <select name="quality" id="quality">
+        <option value="">Select Quality</option>
+        <option value="1080">1080p</option>
+        <option value="720">720p</option>
+        <option value="480">480p</option>
+    </select>
+
+    <button type="submit">Download</button>
+</form>
+</div>
+
+<script>
+document.getElementById('downloadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const url = document.getElementById('url').value.trim();
+    const format = document.getElementById('format').value;
+    const quality = document.getElementById('quality').value;
+
+    if (!url) {
+        alert("⚠️ Please enter a YouTube video's URL.");
+        return;
+    }
+    if (!format) {
+        alert("⚠️ Please select a format(Audio/Video).");
+        return;
+    }
+    if (!quality) {
+        alert("⚠️ Please select a quality.");
+        return;
+    }
+
+    // Start download
+    const apiUrl = `/api/download?url=${encodeURIComponent(url)}&format=${format}&quality=${quality}`;
+    window.open(apiUrl, '_blank');
+
+    // Show confirmation popup
+    alert(
+        "✅ Download Started!\n\n" +
+        "The file will be saved in your browser's default downloads folder.\n" +
+        "Please check your downloads folder once completed."
+    );
+});
+</script>
+
+</body>
+</html>
